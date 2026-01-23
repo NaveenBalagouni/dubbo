@@ -54,7 +54,8 @@ public class JavaExecutable {
      * @return a {@link ProcessBuilder}
      */
     public ProcessBuilder processBuilder(String... arguments) {
-        ProcessBuilder processBuilder = new ProcessBuilder(toString());
+        ProcessBuilder processBuilder = new ProcessBuilder();
+        processBuilder.command().add(toString());
         processBuilder.command().addAll(Arrays.asList(arguments));
         return processBuilder;
     }
